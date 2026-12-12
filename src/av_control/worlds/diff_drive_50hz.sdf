@@ -34,6 +34,12 @@
       filename="gz-sim-scene-broadcaster-system"
       name="gz::sim::systems::SceneBroadcaster">
     </plugin>
+    <plugin
+      filename="gz-sim-sensors-system"
+      name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
 
     <light type="directional" name="sun">
       <cast_shadows>true</cast_shadows>
@@ -111,6 +117,34 @@
             </box>
           </geometry>
         </collision>
+      
+        <sensor name='lidar' type='gpu_lidar'>
+          <pose>0.8 0 0.35 0 0 0</pose>
+          <topic>model/vehicle_blue/scan</topic>
+          <update_rate>10</update_rate>
+          <always_on>true</always_on>
+          <visualize>false</visualize>
+          <lidar>
+            <scan>
+              <horizontal>
+                <samples>360</samples>
+                <resolution>1</resolution>
+                <min_angle>-3.14159</min_angle>
+                <max_angle>3.14159</max_angle>
+              </horizontal>
+              <vertical>
+                <samples>1</samples>
+                <min_angle>0</min_angle>
+                <max_angle>0</max_angle>
+              </vertical>
+            </scan>
+            <range>
+              <min>0.08</min>
+              <max>10</max>
+              <resolution>0.01</resolution>
+            </range>
+          </lidar>
+        </sensor>
       </link>
 
       <link name='left_wheel'>
@@ -515,5 +549,22 @@
 
     </model>
 
+  
+    <model name='obstacle_box'>
+      <static>true</static>
+      <pose>4 2 0.75 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><box><size>1 1 1.5</size></box></geometry>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>1 1 1.5</size></box></geometry>
+          <material>
+            <ambient>1 0.3 0.3 1</ambient>
+            <diffuse>1 0.3 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
   </world>
 </sdf>
