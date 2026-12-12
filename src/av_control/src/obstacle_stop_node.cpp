@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <chrono>
 #include <cmath>
 #include <limits>
@@ -50,7 +51,7 @@ private:
     bool scan_fresh = have_scan_ && (now() - last_scan_time_).seconds() < 0.5;
     bool clear = scan_fresh && front_min_ > stop_distance_;
 
-    if (clear) cmd.linear.x = 0.5;
+    if (clear) cmd.linear.x = std::clamp(0.5 * (front_min_ - stop_distance_), 0.05, 0.5);
 
     if (clear != was_clear_) {
       if (clear) {
