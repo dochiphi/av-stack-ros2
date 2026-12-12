@@ -10,6 +10,7 @@ find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(nav_msgs REQUIRED)
+find_package(sensor_msgs REQUIRED)
 
 add_executable(drive_node src/drive_node.cpp)
 target_include_directories(drive_node PUBLIC
@@ -37,5 +38,11 @@ if(BUILD_TESTING)
   set(ament_cmake_cpplint_FOUND TRUE)
   ament_lint_auto_find_test_dependencies()
 endif()
+
+
+add_executable(obstacle_stop_node src/obstacle_stop_node.cpp)
+target_compile_features(obstacle_stop_node PUBLIC c_std_99 cxx_std_17)
+ament_target_dependencies(obstacle_stop_node rclcpp geometry_msgs sensor_msgs)
+install(TARGETS obstacle_stop_node DESTINATION lib/${PROJECT_NAME})
 
 ament_package()
