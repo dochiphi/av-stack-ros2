@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <chrono>
 #include <cmath>
 #include <memory>
@@ -45,8 +46,8 @@ private:
 
       case State::FORWARD: {
         double dist = std::hypot(x_ - start_x_, y_ - start_y_);
-        if (dist < side_length_) {
-          cmd.linear.x = 0.5;
+        if (dist < side_length_ - 0.01) {
+          cmd.linear.x = std::clamp(1.0 * (side_length_ - dist), 0.05, 0.5);
         } else {
           start_segment();
           state_ = State::TURN;
@@ -57,8 +58,8 @@ private:
 
       case State::TURN: {
         double turned = std::fabs(angle_diff(yaw_, start_yaw_));
-        if (turned < M_PI / 2.0) {
-          cmd.angular.z = 0.5;
+        if (turned < M_PI / 2.0 - 0.01) {
+          cmd.angular.z = std::clamp(1.5 * (M_PI / 2.0 - turned), 0.1, 0.5);
         } else {
           sides_done_++;
           RCLCPP_INFO(get_logger(), "turn %d done: x=%.2f y=%.2f yaw=%.1f deg", sides_done_, x_, y_, yaw_ * 180.0 / M_PI);
