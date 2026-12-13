@@ -49,4 +49,10 @@ install(TARGETS obstacle_stop_node DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY launch worlds
   DESTINATION share/${PROJECT_NAME})
 
+
+add_executable(avoid_node src/avoid_node.cpp)
+target_compile_features(avoid_node PUBLIC c_std_99 cxx_std_17)
+ament_target_dependencies(avoid_node rclcpp geometry_msgs nav_msgs sensor_msgs)
+install(TARGETS avoid_node DESTINATION lib/${PROJECT_NAME})
+
 ament_package()
