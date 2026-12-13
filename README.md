@@ -40,19 +40,15 @@ The node also stops if no lidar scan arrives for 0.5 s, so it never drives on st
 ## How to run
 
 ```bash
-# Terminal 1: simulation (headless) + ROS 2 bridge
-cd src/av_control/worlds
-gz sim -s -r diff_drive_50hz.sdf &
-ros2 run ros_gz_bridge parameter_bridge \
-  /model/vehicle_blue/cmd_vel@geometry_msgs/msg/Twist@gz.msgs.Twist \
-  /model/vehicle_blue/odometry@nav_msgs/msg/Odometry@gz.msgs.Odometry \
-  /model/vehicle_blue/scan@sensor_msgs/msg/LaserScan@gz.msgs.LaserScan
-
-# Terminal 2: build and run a node
 colcon build --packages-select av_control
 source install/setup.bash
-ros2 run av_control obstacle_stop_node   # or drive_node
+
+ros2 launch av_control sim.launch.py                    # lidar obstacle stop (default), headless
+ros2 launch av_control sim.launch.py node:=drive_node   # 2 m square
+ros2 launch av_control sim.launch.py gui:=true          # open the Gazebo window
 ```
+
+The launch file starts Gazebo with the custom world, the ROS 2 bridge (cmd_vel, odometry, lidar scan) and the chosen node.
 
 ## Setup notes
 
@@ -62,7 +58,6 @@ ros2 run av_control obstacle_stop_node   # or drive_node
 
 ## Roadmap
 
-- Launch file (one command for sim + bridge + node)
 - Repeated-run statistics
 - Car-like (Ackermann) steering
 - Obstacle avoidance

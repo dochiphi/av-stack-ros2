@@ -45,4 +45,8 @@ target_compile_features(obstacle_stop_node PUBLIC c_std_99 cxx_std_17)
 ament_target_dependencies(obstacle_stop_node rclcpp geometry_msgs sensor_msgs)
 install(TARGETS obstacle_stop_node DESTINATION lib/${PROJECT_NAME})
 
+
+install(DIRECTORY launch worlds
+  DESTINATION share/${PROJECT_NAME})
+
 ament_package()
