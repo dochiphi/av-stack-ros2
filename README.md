@@ -4,12 +4,12 @@ A small autonomous-driving stack built from scratch in C++ with ROS 2 Jazzy and 
 
 ## Features
 
-| Feature | Node | Result (single run) |
+| Feature | Node | Result (mean / worst of 5 runs) |
 |---|---|---|
-| Drive a 2 m square from odometry | `drive_node` | 0.025 m position error, 1.2° heading error |
-| Lidar obstacle stop (1.0 m target) | `obstacle_stop_node` | 0.006 m stop error, 0.79 m bumper gap |
+| Drive a 2 m square from odometry | `drive_node` | 0.028 / 0.031 m position error, 1.2 / 1.3° heading error |
+| Lidar obstacle stop (1.0 m target) | `obstacle_stop_node` | 0.005 / 0.006 m stop error, 0.79 m bumper gap |
 
-All results are from one run each in an idealized simulation (no wheel slip or sensor noise). Repeated-run statistics are planned.
+Each result is from 5 runs from a fresh simulation (heading error from 4 runs). Both errors have a consistent sign, so they are a small systematic bias, not random noise. The simulation is idealized (no wheel slip or sensor noise).
 
 ## Debugging log (what went wrong and how it was fixed)
 
@@ -58,6 +58,5 @@ The launch file starts Gazebo with the custom world, the ROS 2 bridge (cmd_vel, 
 
 ## Roadmap
 
-- Repeated-run statistics
 - Car-like (Ackermann) steering
 - Obstacle avoidance
